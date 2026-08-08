@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{font:12px Inter,Arial,sans-serif;margin:0;padding:18px;color:#1f1f1f}h2{margin:0 0 5px;font-size:18px}.sub{color:#666;line-height:1.45;margin-bottom:16px}label{display:block;font-weight:600;margin:12px 0 6px}input,textarea{width:100%;border:1px solid #d6d6d6;border-radius:8px;padding:10px;font:inherit}textarea{min-height:105px;resize:vertical}.row{display:flex;gap:8px;margin-top:8px}button{border:0;border-radius:8px;padding:10px 12px;cursor:pointer;font-weight:600}.primary{width:100%;margin-top:14px;background:#111;color:#fff;padding:12px}.secondary{background:#eee}.danger{background:#fff;border:1px solid #ddd;color:#555}#status{margin-top:12px;padding:10px;border-radius:8px;background:#f5f5f5;min-height:36px;line-height:1.4}.ok{color:#176b36}.err{color:#a32626}.rules{margin-top:14px;padding:11px;background:#f6f6f6;border-radius:8px;line-height:1.5}.rules b{display:block;margin-bottom:3px}.tiny{color:#777;font-size:11px;line-height:1.4;margin-top:7px}
+</style></head><body>
+<h2>Hebrew Page Translator V5</h2>
+<div class="sub">Stable layout mode: translate the text, preserve the design.</div>
+<label>OpenAI API key</label><input id="key" type="password" placeholder="sk-…" autocomplete="off">
+<div class="row"><button class="secondary" id="save">Save key locally</button><button class="danger" id="forget">Forget saved key</button></div>
+<label>Translation instructions</label>
+<textarea id="instructions">Use natural, polished Hebrew suitable for an Israeli consumer-product website. Preserve Xiaomi and exact model codes, numbers, measurements, units and technical specifications. Translate descriptive product names and headings. Keep marketing copy concise.</textarea>
+<div class="rules"><b>V5 layout rules</b>Width and position never change. Font size, weight and original alignment stay intact. Text boxes may only grow vertically. Large height changes are marked ⚠ RTL CHECK in Layers.</div>
+<button class="primary" id="translate">Translate selected frame → Hebrew</button>
+<div id="status">Ready.</div>
+<script>
+const key=document.getElementById('key'),status=document.getElementById('status'),translate=document.getElementById('translate');
+function setStatus(t,k){status.textContent=t;status.className=k||""}
+save.onclick=()=>{parent.postMessage({pluginMessage:{type:'save-key',apiKey:key.value}},'*');key.value=''};
+forget.onclick=()=>parent.postMessage({pluginMessage:{type:'forget-key'}},'*');
+translate.onclick=()=>parent.postMessage({pluginMessage:{type:'translate',instructions:document.getElementById('instructions').value}},'*');
+onmessage=e=>{const m=e.data.pluginMessage;if(!m)return;if(m.type==='key-loaded')setStatus(m.hasKey?'API key saved. Select a test frame.':'No API key saved yet.');else if(m.type==='status')setStatus(m.message);else if(m.type==='busy'){translate.disabled=!!m.value;if(m.message)setStatus(m.message)}else if(m.type==='done')setStatus(m.message,'ok');else if(m.type==='error')setStatus(m.message,'err')};
+parent.postMessage({pluginMessage:{type:'load-key'}},'*');
+</script></body></html>
