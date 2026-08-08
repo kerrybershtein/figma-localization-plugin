@@ -1,19 +1,16 @@
-Hebrew Page Translator V5
+Hebrew Page Translator V5.1 RTL
 
-V5 is deliberately conservative.
-
-Rules:
-- NEVER changes text-box width.
-- NEVER changes x/y position.
-- NEVER shrinks font size.
-- Preserves original LEFT / CENTER / RIGHT alignment.
-- Preserves font size, mapped weight, line height and letter spacing.
-- Uses Open Sans Hebrew / Open Sans.
-- Text boxes can grow vertically only.
-- If translated height grows more than ~55%, the layer is renamed:
-  ⚠ RTL CHECK — <layer name>
-
-This returns to the stable V3 philosophy and adds only Auto Height + QA flags.
+This is V5 with ONE deliberate change to alignment:
+- CENTER -> CENTER
+- LEFT -> RIGHT
+- RIGHT -> RIGHT
+- Width does not change.
+- X/Y position does not change.
+- Font size does not change.
+- Weight, line height and letter spacing are preserved.
+- Open Sans Hebrew / Open Sans is used.
+- Text boxes may grow vertically only.
+- Large height changes are marked with ⚠ RTL CHECK.
 
 Install:
 Figma Desktop > Plugins > Development > Import plugin from manifest > manifest.json

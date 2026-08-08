@@ -1,6 +1,6 @@
 {
-  "name": "Hebrew Page Translator V5",
-  "id": "hebrew-page-translator-v5-local-dev",
+  "name": "Hebrew Page Translator V5.1 RTL",
+  "id": "hebrew-page-translator-v5-1-rtl-local-dev",
   "api": "1.0.0",
   "main": "code.js",
   "ui": "ui.html",

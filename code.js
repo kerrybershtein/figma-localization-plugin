@@ -111,7 +111,9 @@ async function apply(nodes, result) {
     if(typeof s.fontSize==="number") node.fontSize=s.fontSize;
     if(s.lineHeight!==figma.mixed) node.lineHeight=s.lineHeight;
     if(s.letterSpacing!==figma.mixed) node.letterSpacing=s.letterSpacing;
-    node.textAlignHorizontal=s.hAlign;
+    // RTL alignment mapping:
+    // CENTER stays CENTER; LEFT becomes RIGHT; RIGHT stays RIGHT.
+    node.textAlignHorizontal = s.hAlign === "LEFT" ? "RIGHT" : s.hAlign;
     node.textAlignVertical=s.vAlign;
 
     // V5 rule: NEVER change width or x/y position. Only allow height to grow.
@@ -167,7 +169,7 @@ figma.ui.onmessage=async(msg)=>{
         total+=a.changed; flags+=a.flagged;
       }
       figma.notify(`Translated ${total} text layers`);
-      figma.ui.postMessage({type:"done",message:`Done: ${total} translated. ${flags ? flags+" layer(s) marked ⚠ RTL CHECK." : "No major height changes detected."}`});
+      figma.ui.postMessage({type:"done",message:`Done: ${total} translated with RTL alignment mapping. ${flags ? flags+" layer(s) marked ⚠ RTL CHECK." : "No major height changes detected."}`});
     }
   }catch(e){
     const m=e instanceof Error?e.message:String(e);
